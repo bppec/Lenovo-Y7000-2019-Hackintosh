@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleIdentifier</key>
+	<string>local.y7000.driver.NumLock</string>
+	<key>CFBundleName</key>
+	<string>Y7000NumLock</string>
+	<key>CFBundleExecutable</key>
+	<string>Y7000NumLock</string>
+	<key>CFBundlePackageType</key>
+	<string>KEXT</string>
+	<key>CFBundleInfoDictionaryVersion</key>
+	<string>6.0</string>
+	<key>CFBundleShortVersionString</key>
+	<string>0.2.0</string>
+	<key>CFBundleVersion</key>
+	<string>0.2.0</string>
+	<key>OSBundleRequired</key>
+	<string>Console</string>
+	<key>OSBundleLibraries</key>
+	<dict>
+		<key>com.apple.kpi.iokit</key>
+		<string>25.0.0</string>
+		<key>com.apple.kpi.libkern</key>
+		<string>25.0.0</string>
+		<key>com.apple.iokit.IOHIDFamily</key>
+		<string>2.0.0</string>
+		<key>com.apple.kpi.mach</key>
+		<string>25.0.0</string>
+	</dict>
+	<key>IOKitPersonalities</key>
+	<dict>
+		<key>Y7000 ITE NumLock</key>
+		<dict>
+			<key>CFBundleIdentifier</key>
+			<string>local.y7000.driver.NumLock</string>
+			<key>IOClass</key>
+			<string>Y7000NumLock</string>
+			<key>IOProviderClass</key>
+			<string>IOHIDInterface</string>
+			<key>IOMatchCategory</key>
+			<string>local.y7000.driver.NumLock</string>
+			<key>IOPropertyMatch</key>
+			<dict>
+				<key>VendorID</key>
+				<integer>1165</integer>
+				<key>ProductID</key>
+				<integer>49408</integer>
+				<key>LocationID</key>
+				<integer>343932928</integer>
+				<key>Built-In</key>
+				<true/>
+				<key>Transport</key>
+				<string>USB</string>
+			</dict>
+		</dict>
+	</dict>
+</dict>
+</plist>

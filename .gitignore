@@ -1,0 +1,14 @@
+.DS_Store
+._*
+*.app/
+*.zip
+*.log
+**/Reports/
+**/build/
+*.plist.before-*
+*.plist.nullmoth-*
+oldConfig.plist
+*.lnk
+PanelLight/smoke
+NumLock/test-toggle
+NumLock/Y7000NumLock.kext/Contents/MacOS/
