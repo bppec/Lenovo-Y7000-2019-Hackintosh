@@ -17,6 +17,7 @@
 | 内置键盘、触控板 | 已识别 | PS/2 键盘映射，I²C 精确触控板已接入 Apple 多点触控服务 |
 | Wi-Fi、有线网络 | 链路已激活 | Intel AC 9560、Realtek RTL8111；系统网络界面可见 |
 | 蓝牙 | 已识别 | Intel 固件与 BlueTool 适配，蓝牙处于开启状态 |
+| AirPods Pro 2 / A2DP 音频 | 实测 | BlueToolFixup 替换为 Fast-Connect 分支并添加 `-btlfxa2dpcheck`，修复 `Failed to read BT clock` 导致的 A2DP 无声；HFP 通话仍为 8 kHz CVSD，未优化 |
 | 隔空投送 | 系统报告支持 | 已集成实验性 AWDL 与 BLE 广播；双向文件传输待确认 |
 | 声卡、麦克风、HDMI/DP 音频 | 已识别 | Realtek ALC257 输入输出与 NVIDIA 数字音频端点，未逐项试听 |
 | USB 与摄像头 | 已识别 | 定制 14 个逻辑端口，内置摄像头和蓝牙已枚举 |
@@ -29,7 +30,7 @@
 
 | 目录 | 内容 |
 | --- | --- |
-| `EFI/` | V0.4.1 OpenCore 配置及组件，已脱敏 |
+| `EFI/` | V0.4.2 OpenCore 配置及组件，已脱敏 |
 | `PanelLight/` | V0.5.1 双屏亮度菜单栏应用源码和图标 |
 | `NumLock/` | V0.2.0 数字键盘驱动源码 |
 
@@ -51,6 +52,16 @@ EFI 已集成 [ForbiddenItlwm 0.8.0-alpha.2 Tahoe](https://github.com/retropinea
 
 详见 [隔空投送集成、使用与排查](AirDrop.md)，包括驱动组合、启动参数、iPhone 双向验证及升级注意事项。此功能由 EFI 提供，与双屏亮度 App 无关。
 
+## AirPods Pro 2 蓝牙音频
+
+Intel 蓝牙连接 AirPods Pro 2 时，macOS `bluetoothd` 的 A2DP Fast-Connect 流程会因 `Failed to read BT clock` 判定失败，表现为已连接但 48 kHz 输出无声；选 AirPods 麦克风则切到 HFP 8 kHz，可能暂时出声。
+
+EFI 0.4.2 使用带 A2DP Fast-Connect 修复的 `BlueToolFixup` 2.7.3，并在 `boot-args` 中启用 `-btlfxa2dpcheck`。本机已确认新参数随启动生效，A2DP 输出为 48000 Hz。使用时将输出设为 AirPods Pro，输入尽量选择内置麦克风并关闭系统设置的声音窗口；若把 AirPods 作为输入，仍会切到 HFP。
+
+- 此补丁只修复 A2DP 无声，不改善 HFP 通话质量或 SCO 稳定性。
+- 不要同时加载其他 BlueToolFixup 或 IntelBTPatcher；替换文件后仍需保留原有隔空投送参数。
+- 键盘扫描码调试日志已关闭（`LogScanCodes=0`）。
+
 ## 组件来源
 
-[OpenCore](https://github.com/acidanthera/OpenCorePkg) · [NullMoth](https://github.com/nullmoth/nvidia-macos-driver) · [OpenIntelWireless](https://github.com/OpenIntelWireless) 。第三方组件、图标、固件与资源的权利归各自作者，仓库仅用于个人备份。
+[OpenCore](https://github.com/acidanthera/OpenCorePkg) · [NullMoth](https://github.com/nullmoth/nvidia-macos-driver) · [OpenIntelWireless](https://github.com/OpenIntelWireless) · [BlueToolFixup A2DP 修复分支](https://github.com/hexxyan/BlueToolFixup-FixA2DP)。第三方组件、图标、固件与资源的权利归各自作者，仓库仅用于个人备份。

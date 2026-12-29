@@ -7,7 +7,7 @@
 | `Kernel → Add` | 版本 | 用途 |
 | --- | --- | --- |
 | IntelBluetoothFirmware.kext | 2.5.4 | Intel 蓝牙固件 |
-| BlueToolFixup.kext | 2.7.3 | 蓝牙兼容性 |
+| BlueToolFixup.kext | 2.7.3（Fast-Connect A2DP 分支） | 蓝牙兼容性 + AirPods A2DP 时钟修复 |
 | BTLEAdvFixup.kext | 0.9.15 Tahoe | 蓝牙低功耗广播适配 |
 | ForbiddenItlwm.kext | 0.8.0-alpha.2 Tahoe（加载版本显示 0.8.0） | Intel Wi-Fi / AWDL |
 
@@ -18,6 +18,8 @@
 ```
 
 用本版无需重复添加。不要用这四项覆盖原有参数；不要同时加载 AirportItlwm、itlwm 等其他同卡驱动，也不要将 IntelBTPatcher 与 BTLEAdvFixup 同时加载。蓝牙正常工作还依赖正确的 USB 端口映射。无线配置以本仓库 `EFI/OC/config.plist` 为准，而不是早期 AirportItlwm 版本的说明。
+
+EFI 0.4.2 的完整 `boot-args` 还包含 `-btlfxa2dpcheck`，用于 AirPods Pro 2 的 A2DP 无声修复，与隔空投送互不替代，应一起保留。`BlueToolFixup` 已替换为带该补丁的分支版本，不要再单独替换成标准版。
 
 ## 使用与实测
 
@@ -41,4 +43,4 @@ ioreg -l -w0 | grep -E '"ITLAWDLCoex(Stage|Channel|FaultReason)" ='
 
 更新 macOS 前，确认上游明确支持目标版本；保留独立可恢复引导。按所用版本说明在升级前切换至兼容的稳定无线配置并核对 `-btleadv` 已移除。出现问题优先恢复原配置和对应参数，不要为此清空整机 NVRAM。GitHub 的 EFI 已脱敏，恢复前需要补齐自己的机器身份。
 
-上游：[ForbiddenItlwm v0.8.0-alpha.2](https://github.com/retropineaple/ForbiddenItlwm/releases/tag/v0.8.0-alpha.2) · [IntelBluetoothFirmware](https://github.com/OpenIntelWireless/IntelBluetoothFirmware) · [BrcmPatchRAM / BlueToolFixup](https://github.com/acidanthera/BrcmPatchRAM) · [Apple AirDrop 使用说明](https://support.apple.com/zh-cn/119857)。
+上游：[ForbiddenItlwm v0.8.0-alpha.2](https://github.com/retropineaple/ForbiddenItlwm/releases/tag/v0.8.0-alpha.2) · [IntelBluetoothFirmware](https://github.com/OpenIntelWireless/IntelBluetoothFirmware) · [BrcmPatchRAM / BlueToolFixup](https://github.com/acidanthera/BrcmPatchRAM) · [A2DP 修复分支](https://github.com/hexxyan/BlueToolFixup-FixA2DP) · [Apple AirDrop 使用说明](https://support.apple.com/zh-cn/119857)。

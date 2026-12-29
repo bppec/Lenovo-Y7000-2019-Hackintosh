@@ -1,4 +1,4 @@
-# EFI 0.4.1 驱动注入清单
+# EFI 0.4.2 驱动注入清单
 
 依照 `Kernel → Add` 原顺序，仅列启用项，含插件与 USB 映射。版本取自 `CFBundleVersion`，不等同于上游标签。`25.x` 表示 Darwin 25（macOS Tahoe），未限定不代表其他系统经过验证。
 
@@ -33,6 +33,8 @@
 | 27 | `VoodooPS2Controller.kext/Contents/PlugIns/VoodooPS2Mouse.kext` | 2.2.8 | 未限定 |
 | 28 | `VoodooPS2Controller.kext/Contents/PlugIns/VoodooPS2Trackpad.kext` | 2.2.8 | 未限定 |
 | 29 | `Y7000NumLock.kext` | 0.2.0 | 25.0.0 ～ 25.99.99 |
+
+说明：第 10 项 `BlueToolFixup.kext` 已替换为 hexxyan 的 2.7.3 Fast-Connect A2DP 分支，需配合 `-btlfxa2dpcheck` 使用；第 26 项键盘插件中 `LogScanCodes=0`，其余映射保持不变。
 
 ## 未注入的附带组件
 
